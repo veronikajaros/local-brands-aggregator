@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ brand.name }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .info-row {
+            display: flex;
+            justify-content: flex-start;
+            margin-bottom: 15px;
+        }
+        .info-label {
+            font-weight: bold;
+            width: 120px;
+        }
+        .info-value {
+            flex: 1;
+        }
+    </style>
+</head>
+<body style="background-color: #fffacd;">
+    <h1>{{ brand.name }}</h1>
+
+    <div class="info-row">
+        <div class="info-label">About:</div>
+        <div class="info-value">{{ brand.description }}</div>
+    </div>
+
+    <div class="info-row">
+        <div class="info-label">Website:</div>
+        <div class="info-value"><a href="{{ brand.website }}">{{ brand.website }}</a></div>
+    </div>
+
+    <div class="info-row">
+        <div class="info-label">Origin:</div>
+        <div class="info-value">{{ origin.city }}, {{ origin.state }}</div>
+    </div>
+
+    <div class="info-row">
+        <div class="info-label">Categories:</div>
+        <div class="info-value">
+            {% for c in category %}
+                {{ c.name }}{% if not forloop.last %}, {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="info-row">
+        <div class="info-label">Fabrics:</div>
+        <div class="info-value">
+            {% for f in fabric %}
+                {{ f.name }}{% if not forloop.last %}, {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="info-row">
+        <div class="info-label">Gender:</div>
+        <div class="info-value">
+           {% for g in gender %}
+                {{ g.name }}{% if not forloop.last %}, {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+    <a href="/" style="color:black;">Back to Home</a>
+</body>
+</html>

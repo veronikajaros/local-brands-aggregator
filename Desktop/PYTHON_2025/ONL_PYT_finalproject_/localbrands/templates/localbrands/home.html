@@ -1,0 +1,81 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<body style="background-color: #fffacd;">
+
+    <!-- Page Heading -->
+    <h1 style="text-align:center;">Local Brands Aggregator</h1>
+    <p style="text-align:center; font-size:16px; color:gray;">
+        Your local guide to sustainable clothing options.
+    </p>
+
+    <!-- Gender links -->
+    <div style="text-align:center; margin-bottom:20px;">
+        <a href="{% url 'brands_by_gender' 2 %}" style="color:black;">Women</a> |
+        <a href="{% url 'brands_by_gender' 1 %}" style="color:black;">Men</a> |
+        <a href="{% url 'brands_by_gender' 3 %}" style="color:black;">Children</a>
+    </div>
+
+    <!-- Other links -->
+    <div style="text-align:center; margin-bottom:20px;">
+        <a href="{% url 'origin_list' %}" style="color:black;">Search by Origin</a>
+    </div>
+
+    <div style="text-align:center; margin-bottom:40px;"> <!-- added extra margin here -->
+        <a href="{% url 'brand_list' %}" style="color:black;">Browse all Brands</a>
+    </div>
+
+    <!-- User Section -->
+    {% if user.is_authenticated %}
+        <h1 style="text-align:center; font-size:28px; margin-top:30px;">User section</h1> <!-- smaller and spaced -->
+        <p style="text-align:center;">You're signed in as <strong>{{ user.username }}</strong>!</p>
+
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="{% url 'edit_brand_profile' %}" style="
+                display: inline-block;
+                padding: 8px 15px;
+                background-color: #000000;
+                color: lightyellow;
+                text-decoration: none;
+                border-radius: 5px;
+                font-weight: normal;
+                font-size: 16px;
+            ">Edit Profile</a>
+
+            <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" style="
+                    display: inline-block;
+                    padding: 8px 15px;
+                    background-color: #000000;
+                    color: lightyellow;
+                    text-decoration: none;
+                    border-radius: 5px;
+                    font-weight: normal;
+                    font-size: 16px;
+                    border: none;
+                    cursor: pointer;
+                ">Logout</button>
+            </form>
+        </div>
+    {% else %}
+        <div style="text-align: center; margin-top: 60px;">
+            <a href="{% url 'login' %}" style="
+                display: inline-block;
+                padding: 8px 20px;
+                background-color: #000000;
+                color: lightyellow;
+                text-decoration: none;
+                border-radius: 5px;
+                font-weight: normal;
+                font-size: 16px;
+            ">Login for local brands</a>
+            <div style="margin-top:5px;">
+                Are you a local brand and want to be part of this platform?
+                <a href="{% url 'register' %}" style="color:black; font-weight:bold;">Register here!</a>
+            </div>
+        </div>
+    {% endif %}
+
+</body>
+</html>

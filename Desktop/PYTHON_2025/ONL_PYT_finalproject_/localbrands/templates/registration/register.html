@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <style>
+        body {
+            background-color: #fffacd;
+            font-family: Arial, sans-serif;
+        }
+        button {
+            padding: 8px 18px;
+            font-size: 16px;
+            background-color: #000000;
+            color: lightyellow;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .success {
+            color: green;
+            margin-bottom: 15px;
+        }
+        .back-home {
+            display: inline-block;
+            margin-top: 15px;
+            color: black;
+            text-decoration: underline;
+            font-weight: normal;
+        }
+    </style>
+</head>
+<body>
+    <h2>Register</h2>
+
+    {% if success %}
+        <p class="success">Account created successfully!</p>
+        <a href="{% url 'edit_brand_profile' %}" style="
+            padding: 8px 15px;
+            background-color: #4CAF50;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        ">Edit Profile</a>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Register</button>
+    </form>
+
+    <p>Already have an account? <a href="{% url 'login' %}" style="color:black; font-weight:bold;">Login</a></p>
+
+    <p><a href="{% url 'home' %}" class="back-home">Back to Home</a></p>
+
+</body>
+</html>

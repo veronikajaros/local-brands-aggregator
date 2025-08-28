@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ category.name }} Brands</title>
+</head>
+<body style="background-color: #fffacd;">
+    <h1>Brands in {{ category.name }}</h1>
+
+    <ul>
+        {% for brand in brands %}
+            <li>
+                <a href="{% url 'brand_detail' brand.id %}" style="color:black;">{{ brand.name }}</a>
+                <a href="{{ brand.website }}" target="_blank" style="color:black;">
+                    <button>Visit Website</button>
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+
+    <a href="/" style="color:black; text-decoration:none;">Back to Home</a>
+
+</body>
+</html>

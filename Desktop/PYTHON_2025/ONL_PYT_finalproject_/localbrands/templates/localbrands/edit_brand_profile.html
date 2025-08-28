@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Brand Profile</title>
+    <style>
+        button {
+            background-color: black;
+            color: #fffacd; /* light yellow */
+            font-size: 16px;
+            font-weight: bold;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #333; /* slightly lighter black on hover */
+        }
+    </style>
+</head>
+<body style="background-color: #fffacd;">
+    <h1>Edit Your Brand Profile</h1>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save Changes</button>
+    </form>
+</body>
+</html>

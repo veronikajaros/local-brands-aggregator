@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ category.name }}</title>
+</head>
+<body style="background-color: #fffacd;">
+    <h1>{{ category.name }}</h1>
+
+    {% if gender_id %}
+        <h2>Brands for this category (filtered by gender)</h2>
+    {% else %}
+        <h2>All brands for this category</h2>
+    {% endif %}
+
+    <ul>
+        {% for brand in brands %}
+            <li>
+                <a href="{% url 'brand_detail' brand.id %}" style="color:black;">
+                    {{ brand.name }}
+                </a>
+            </li>
+        {% empty %}
+            <li>No brands found in this category.</li>
+        {% endfor %}
+    </ul>
+
+    <p><a href="{% url 'brand_list' %}" style="color:black;">Back to all brands</a></p>
+</body>
+</html>

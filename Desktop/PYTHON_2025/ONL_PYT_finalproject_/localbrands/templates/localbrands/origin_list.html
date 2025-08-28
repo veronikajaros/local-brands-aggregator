@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search by Origin</title>
+</head>
+<body style="background-color: #fffacd;">
+    <h1>Search by Origin</h1>
+
+    <ul>
+        {% for origin in origins %}
+            <li>
+                <a href="{% url 'brands_by_origin' origin.id %}"style="color:black;">
+                    {{ origin.city }}, {{ origin.state }}
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+    <a href="/" style="color:black;">Back to Home</a>
+
+</body>
+</html>
